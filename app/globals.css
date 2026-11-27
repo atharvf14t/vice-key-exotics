@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-night: var(--night);
+  --color-ink: var(--night);
+  --color-slate: var(--slate);
+  --color-steel: var(--steel);
+  --color-paper: var(--paper);
+  --color-pink: var(--pink);
+  --color-aqua: var(--aqua);
+  --color-mist: var(--mist);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+  --font-display: var(--font-bodoni);
+}
+
+:root {
+  --night: #060508;
+  --slate: #0e0c12;
+  --steel: #241f2b;
+  --paper: #f6f1ea;
+  --pink: #ff3d8b;
+  --aqua: #39e6dc;
+  --mist: #958c9e;
+}
+
+html,
+body {
+  background: var(--night);
+  color: var(--paper);
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.display {
+  font-family: var(--font-bodoni), Georgia, serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  font-weight: 500;
+  line-height: 0.95;
+}
+
+.display em {
+  font-style: italic;
+}
+
+.spec {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.over {
+  text-shadow:
+    0 1px 2px #0000008c,
+    0 4px 28px #00000080;
+}
+
+.neon {
+  color: var(--pink);
+  text-shadow: 0 0 18px #ff3d8b8c;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: 2.4s ease-in-out infinite pulse;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert();
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none !important;
+  }
+}
+
+@keyframes shake {
+  0%,
+  to {
+    transform: translate(0);
+  }
+  15% {
+    transform: translate(-3px, 2px);
+  }
+  30% {
+    transform: translate(3px, -2px);
+  }
+  45% {
+    transform: translate(-2px, 1px);
+  }
+  60% {
+    transform: translate(2px, -1px);
+  }
+  80% {
+    transform: translate(-1px);
+  }
+}
+
+canvas.shake {
+  animation: 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) shake;
+}
+
+@keyframes needle {
+  0% {
+    transform: rotate(-90deg);
+  }
+  45% {
+    transform: rotate(78deg);
+  }
+  to {
+    transform: rotate(-52deg);
+  }
+}
+
+.tach-needle {
+  animation: 1.7s cubic-bezier(0.3, 0.8, 0.3, 1) forwards needle;
+}
+
+@keyframes arc {
+  0% {
+    stroke-dasharray: 0 100;
+  }
+  45% {
+    stroke-dasharray: 92 100;
+  }
+  to {
+    stroke-dasharray: 22 100;
+  }
+}
+
+.tach-arc {
+  animation: 1.7s cubic-bezier(0.3, 0.8, 0.3, 1) forwards arc;
+}
